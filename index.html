@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my valentine baby?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe4e1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            width: 750px; 
+            height: 450px; 
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            position: relative; /* Fixed anchor point */
+            box-sizing: border-box;
+        }
+
+        .content-left {
+            flex: 1.2;
+            display: flex;
+            justify-content: center;
+            padding-right: 20px;
+            pointer-events: none;
+        }
+
+        .content-right {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 40px; 
+            height: 80px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.4);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            z-index: 10;
+            /* Instant switch to absolute for accuracy */
+        }
+
+        #challenge-text {
+            margin-top: 15px;
+            color: #d63384;
+            font-size: 16px;
+            font-family: 'Calibri', sans-serif;
+            font-weight: normal;
+        }
+
+        #celebration {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .celebration-text {
+            color: #ff4d6d;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="content-left">
+            <div id="initialGif" class="tenor-gif-embed" data-postid="15115009436133024653" data-share-method="host" data-aspect-ratio="1.18009" data-width="100%">
+                <a href="https://tenor.com/view/dudu-giving-flowers-bubu-flowers-cute-sweet-i-love-you-gif-15115009436133024653">Dudu Giving Flowers Bubu Cute Sweet Sticker</a>
+            </div>
+            
+            <div id="celebrationGif" class="tenor-gif-embed hidden" data-postid="4805949" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/mindblown-universe-9gag-gif-4805949">Mindblown Universe GIF</a>
+            </div>
+            
+            <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        </div>
+        
+        <div class="content-right">
+            <h1>Kushi, would you be my valentine?</h1>
+            
+            <div id="buttonArea" class="btn-group">
+                <button id="yesBtn" onclick="showCelebration()">Yes</button>
+                <button id="noBtn" onmouseover="moveNoButton()">No</button>
+            </div>
+
+            <p id="challenge-text">I bet you won't be able to click the 'No' button! 😉</p>
+
+            <div id="celebration">
+                <p class="celebration-text">YAY! ❤️✨🎆</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('container');
+            
+            // Force absolute position relative to white container immediately
+            noBtn.style.position = 'absolute';
+
+            // Get the padding values to ensure it doesn't even touch the edges
+            const padding = 25;
+
+            // Use clientWidth/Height of the container to get the internal white space
+            const maxX = container.clientWidth - noBtn.offsetWidth - padding;
+            const maxY = container.clientHeight - noBtn.offsetHeight - padding;
+            
+            // Generate coordinates strictly within those white-box pixels
+            const newX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const newY = Math.floor(Math.random() * (maxY - padding)) + padding;
+            
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        function showCelebration() {
+            document.getElementById('initialGif').classList.add('hidden');
+            document.getElementById('celebrationGif').classList.remove('hidden');
+            
+            document.getElementById('buttonArea').style.visibility = 'hidden';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('challenge-text').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            
+            confetti({
+                particleCount: 200,
+                spread: 120,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
